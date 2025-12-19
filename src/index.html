@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scroll Animation</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(to bottom, #000000, #0a0a0a);
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #ffffff 0%, #a0a0a0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .silver-glow {
+            box-shadow: 0 0 30px rgba(192, 192, 192, 0.15);
+        }
+
+        .image-wrapper img {
+            filter: grayscale(20%) contrast(1.1);
+        }
+
+        .scroll-indicator {
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(10px); }
+        }
+
+        .text-item, .image-wrapper {
+            transition: opacity 0.3s ease;
+        }
+
+        .particle {
+            animation: float 6s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% { 
+                transform: translate(0, 0) scale(1);
+                opacity: 0;
+            }
+            50% { 
+                transform: translate(var(--tx), var(--ty)) scale(1.5);
+                opacity: 0.6;
+            }
+        }
+
+        .shimmer {
+            background: linear-gradient(90deg, #ffffff 0%, #d4d4d4 25%, #ffffff 50%, #d4d4d4 75%, #ffffff 100%);
+            background-size: 200% 100%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-black text-white overflow-x-hidden">
+    <!-- Hero Section -->
+    <section class="relative h-screen flex items-center justify-center bg-gradient-to-b from-black via-neutral-950 to-black px-4">
+        <div class="text-center z-10 max-w-4xl mx-auto">
+            <h1 class="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold gradient-text mb-4 md:mb-6 tracking-tight">
+                Transform
+            </h1>
+            <p class="text-lg sm:text-xl md:text-2xl text-neutral-400 font-light tracking-wide px-4">
+                Experience the journey
+            </p>
+            <div class="scroll-indicator mt-12 md:mt-16">
+                <svg class="w-6 h-10 md:w-8 md:h-12 mx-auto text-neutral-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+                </svg>
+            </div>
+        </div>
+        <!-- Subtle grid background -->
+        <div class="absolute inset-0 opacity-10" style="background-image: linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px); background-size: 50px 50px;"></div>
+    </section>
+    
+    <!-- Sticky Animation Section -->
+    <section class="bg-black h-[300vh] relative">
+        <div class="sticky top-0 h-screen flex items-center justify-center px-4 sm:px-6 lg:px-8">
+            <div class="wrapper max-w-7xl mx-auto w-full">
+                <div class="flex flex-col lg:flex-row gap-8 sm:gap-12 lg:gap-24 items-center justify-center">
+                    <!-- Left: Text Content -->
+                    <div class="flex flex-col sm:flex-row items-center gap-4 sm:gap-6 lg:gap-8">
+                        <h2 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extralight text-neutral-400 tracking-tight text-center sm:text-left">
+                            You can be
+                        </h2>
+                        <div class="vertical-text-stack relative glass-effect rounded-xl overflow-hidden h-[68px] sm:h-[68px] lg:h-[72px] min-w-[280px] sm:min-w-[350px] lg:min-w-[400px] flex items-center justify-center silver-glow">
+    <h2 class="text-item absolute text-4xl sm:text-5xl lg:text-6xl font-bold gradient-text w-full text-center whitespace-nowrap">
+        brave
+    </h2>
+    <h2 class="text-item absolute leading-20 text-4xl sm:text-5xl lg:text-6xl font-bold gradient-text w-full text-center whitespace-nowrap">
+        courageous
+    </h2>
+    <h2 class="text-item absolute text-4xl sm:text-5xl lg:text-6xl font-bold gradient-text w-full text-center whitespace-nowrap">
+        fearless
+    </h2>
+</div>
+                    </div>
+                    
+                    <!-- Right: Image Content -->
+                    <div class="image-content">
+                        <div class="right images-list relative glass-effect rounded-2xl lg:rounded-3xl w-64 h-64 sm:w-72 sm:h-72 md:w-80 md:h-80 lg:w-96 lg:h-96 overflow-hidden silver-glow">
+                            <!-- First img -->
+                            <div class="image-wrapper absolute inset-0 w-full h-full p-3 sm:p-4">
+                                <div class="w-full h-full rounded-xl lg:rounded-2xl overflow-hidden ring-1 ring-white/10">
+                                    <img class="w-full h-full object-cover" 
+                                         src="https://images.pexels.com/photos/7170722/pexels-photo-7170722.jpeg" 
+                                         alt="brave">
+                                </div>
+                            </div>
+
+                            <!-- Second img -->
+                            <div class="image-wrapper absolute inset-0 w-full h-full p-3 sm:p-4">
+                                <div class="w-full h-full rounded-xl lg:rounded-2xl overflow-hidden ring-1 ring-white/10">
+                                    <img class="w-full h-full object-cover" 
+                                         src="https://www.shutterstock.com/image-photo/strong-confident-woman-outdoors-winning-600nw-2433502555.jpg" 
+                                         alt="courageous">
+                                </div>
+                            </div>
+
+                            <!-- Third img -->
+                            <div class="image-wrapper absolute inset-0 w-full h-full p-3 sm:p-4">
+                                <div class="w-full h-full rounded-xl lg:rounded-2xl overflow-hidden ring-1 ring-white/10">
+                                    <img class="w-full h-full object-cover" 
+                                         src="https://images.pexels.com/photos/935105/pexels-photo-935105.jpeg" 
+                                         alt="fearless">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Progress Indicator -->
+                <div class="absolute bottom-8 sm:bottom-12 left-1/2 transform -translate-x-1/2 flex gap-2 sm:gap-3">
+                    <div class="progress-dot w-2 h-2 rounded-full bg-white/30 transition-all duration-300"></div>
+                    <div class="progress-dot w-2 h-2 rounded-full bg-white/30 transition-all duration-300"></div>
+                    <div class="progress-dot w-2 h-2 rounded-full bg-white/30 transition-all duration-300"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- End Section -->
+    <section class="relative h-screen flex items-center justify-center bg-gradient-to-t from-black via-neutral-950 to-black overflow-hidden px-4">
+        <div class="text-center z-10 max-w-4xl mx-auto">
+            <h2 id="limitless-text" class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold shimmer mb-4 md:mb-6 tracking-tight opacity-0">
+                Be Limitless
+            </h2>
+            <p id="journey-text" class="text-base sm:text-lg md:text-xl text-neutral-400 font-light opacity-0 px-4">
+                The journey continues
+            </p>
+        </div>
+        <!-- Animated particles -->
+        <div class="particles absolute inset-0 pointer-events-none opacity-40">
+            <div class="particle absolute w-1 h-1 bg-white/30 rounded-full" style="--tx: 100px; --ty: -150px; top: 20%; left: 10%; animation-delay: 0s;"></div>
+            <div class="particle absolute w-1 h-1 bg-white/30 rounded-full" style="--tx: -80px; --ty: -120px; top: 60%; left: 80%; animation-delay: 1s;"></div>
+            <div class="particle absolute w-1 h-1 bg-white/30 rounded-full" style="--tx: 120px; --ty: -100px; top: 40%; left: 20%; animation-delay: 2s;"></div>
+            <div class="particle absolute w-1 h-1 bg-white/30 rounded-full" style="--tx: -100px; --ty: -130px; top: 70%; left: 60%; animation-delay: 0.5s;"></div>
+            <div class="particle absolute w-1 h-1 bg-white/30 rounded-full" style="--tx: 90px; --ty: -140px; top: 30%; left: 70%; animation-delay: 1.5s;"></div>
+            <div class="particle absolute w-1 h-1 bg-white/30 rounded-full" style="--tx: -110px; --ty: -110px; top: 50%; left: 30%; animation-delay: 2.5s;"></div>
+            <div class="particle absolute w-2 h-2 bg-white/20 rounded-full" style="--tx: 150px; --ty: -180px; top: 25%; left: 50%; animation-delay: 0.8s;"></div>
+            <div class="particle absolute w-2 h-2 bg-white/20 rounded-full" style="--tx: -130px; --ty: -160px; top: 65%; left: 15%; animation-delay: 1.8s;"></div>
+        </div>
+        <div class="absolute inset-0 opacity-5" style="background-image: linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px); background-size: 50px 50px;"></div>
+    </section>
+
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Get all text items and images
+        const textItems = document.querySelectorAll('.text-item');
+        const imageWrappers = document.querySelectorAll('.image-wrapper');
+        const progressDots = document.querySelectorAll('.progress-dot');
+
+        // Set initial positions (all offscreen at bottom except first)
+        textItems.forEach((item, index) => {
+            if (index === 0) {
+                gsap.set(item, { y: 0, opacity: 1 });
+            } else {
+                gsap.set(item, { y: '100%', opacity: 0 });
+            }
+        });
+
+        imageWrappers.forEach((item, index) => {
+            if (index === 0) {
+                gsap.set(item, { y: 0, opacity: 1 });
+            } else {
+                gsap.set(item, { y: '100%', opacity: 0 });
+            }
+        });
+
+        // Update progress dots function
+        function updateProgressDots(index) {
+            progressDots.forEach((dot, i) => {
+                if (i === index) {
+                    gsap.to(dot, { scale: 1.5, backgroundColor: 'rgba(255, 255, 255, 0.9)', duration: 0.3 });
+                } else {
+                    gsap.to(dot, { scale: 1, backgroundColor: 'rgba(255, 255, 255, 0.3)', duration: 0.3 });
+                }
+            });
+        }
+
+        // Set initial progress dot
+        updateProgressDots(0);
+
+        let currentSlide = 0;
+        const totalSlides = 3;
+        const stickySection = document.querySelector('.bg-black.h-\\[300vh\\]');
+
+        // Create individual ScrollTriggers for each transition with snap points
+        ScrollTrigger.create({
+            trigger: stickySection,
+            start: 'top top',
+            end: '33% top',
+            onEnter: () => {
+                if (currentSlide !== 0) {
+                    currentSlide = 0;
+                    updateProgressDots(0);
+                }
+            },
+            onEnterBack: () => {
+                if (currentSlide !== 0) {
+                    animateToSlide(0);
+                }
+            }
+        });
+
+        ScrollTrigger.create({
+            trigger: stickySection,
+            start: '33% top',
+            end: '66% top',
+            onEnter: () => {
+                if (currentSlide !== 1) {
+                    animateToSlide(1);
+                }
+            },
+            onEnterBack: () => {
+                if (currentSlide !== 1) {
+                    animateToSlide(1);
+                }
+            }
+        });
+
+        ScrollTrigger.create({
+            trigger: stickySection,
+            start: '66% top',
+            end: 'bottom top',
+            onEnter: () => {
+                if (currentSlide !== 2) {
+                    animateToSlide(2);
+                }
+            },
+            onEnterBack: () => {
+                if (currentSlide !== 2) {
+                    animateToSlide(2);
+                }
+            }
+        });
+
+        function animateToSlide(index) {
+            const previousSlide = currentSlide;
+            currentSlide = index;
+            updateProgressDots(index);
+
+            // Animate out the previous slide
+            if (previousSlide !== index) {
+                gsap.to([textItems[previousSlide], imageWrappers[previousSlide]], {
+                    y: index > previousSlide ? '-100%' : '100%',
+                    opacity: 0,
+                    duration: 0.8,
+                    ease: 'power3.inOut'
+                });
+            }
+
+            // Animate in the new slide
+            gsap.fromTo([textItems[index], imageWrappers[index]], 
+                {
+                    y: index > previousSlide ? '100%' : '-100%',
+                    opacity: 0
+                },
+                {
+                    y: 0,
+                    opacity: 1,
+                    duration: 0.8,
+                    ease: 'power3.inOut'
+                }
+            );
+        }
+
+        // Animate end section text
+        ScrollTrigger.create({
+            trigger: '.bg-gradient-to-t',
+            start: 'top center',
+            once: true,
+            onEnter: () => {
+                // Animate "Be Limitless" text
+                gsap.to('#limitless-text', {
+                    opacity: 1,
+                    y: 0,
+                    duration: 1.2,
+                    ease: 'power3.out'
+                });
+                
+                // Animate "The journey continues" text with delay
+                gsap.to('#journey-text', {
+                    opacity: 1,
+                    y: 0,
+                    duration: 1,
+                    delay: 0.3,
+                    ease: 'power3.out'
+                });
+            }
+        });
+
+        // Set initial state for end section text
+        gsap.set('#limitless-text', { y: 30 });
+        gsap.set('#journey-text', { y: 20 });
+    </script>
+</body>
+
+</html>
